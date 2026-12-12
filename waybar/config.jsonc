@@ -24,7 +24,7 @@
     // the title in the middle of it. (Custom modules cannot stretch themselves.)
     "hyprland/window#left": { "format": "", "expand": true, "icon": false },
     "hyprland/window#right": { "format": "", "expand": true, "icon": false },
-    "modules-right": ["cpu", "custom/gpu", "temperature", "memory", "disk", "hyprland/language", "bluetooth", "network", "wireplumber", "pulseaudio#mic", "battery", "clock", "custom/notifications", "custom/power"],
+    "modules-right": ["cpu", "custom/gpu", "temperature", "memory", "disk", "hyprland/language", "bluetooth", "network#speed", "network", "wireplumber", "pulseaudio#mic", "battery", "clock", "custom/notifications", "custom/power"],
 
     "cpu": {
         "interval": 2,
@@ -108,6 +108,14 @@
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "on-click-right": "~/.config/waybar/bluetooth-menu.py"
+    },
+
+    // live download / upload rate of the interface that has the default route
+    "network#speed": {
+        "interval": 1,
+        "format": "\uf063 {bandwidthDownBytes} \uf062 {bandwidthUpBytes}",
+        "format-disconnected": "",
+        "tooltip-format": "{ifname}\ndown {bandwidthDownBytes}\nup {bandwidthUpBytes}"
     },
 
     "network": {

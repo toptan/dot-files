@@ -169,3 +169,10 @@ window#waybar {
 #pulseaudio.mic.source-muted {
     color: #6b7699;
 }
+
+#network.speed {
+    color: #2ad4f5;
+    padding: 0 10px;
+    /* keeps the items beside it from jumping as the numbers change */
+    min-width: 150px;
+}
