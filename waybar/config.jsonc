@@ -1,0 +1,150 @@
+// Waybar: workspaces on the left, cpu, gpu, temperature, memory, disk, language, bluetooth, network, volume, battery, clock and power menu on the right
+{
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+
+    "modules-left": ["hyprland/workspaces"],
+    // the center block sits in, and fills, the space between left and right
+    "modules-center": ["hyprland/window#left", "custom/window", "hyprland/window#right"],
+    "fixed-center": false,
+    "expand-center": true,
+
+    "custom/window": {
+        "exec": "~/.config/waybar/window-title.py",
+        "return-type": "json",
+        "restart-interval": 5,
+        "escape": true,
+        "tooltip": false,
+        // centred by the two spacers around it
+        "align": 0.5
+    },
+
+    // Empty stretching spacers: they split the free space equally, which keeps
+    // the title in the middle of it. (Custom modules cannot stretch themselves.)
+    "hyprland/window#left": { "format": "", "expand": true, "icon": false },
+    "hyprland/window#right": { "format": "", "expand": true, "icon": false },
+    "modules-right": ["cpu", "custom/gpu", "temperature", "memory", "disk", "hyprland/language", "bluetooth", "network", "wireplumber", "pulseaudio#mic", "battery", "clock", "custom/notifications", "custom/power"],
+
+    "cpu": {
+        "interval": 2,
+        "format": "\uf2db {usage}%",
+        // click toggles between the total and one bar per core
+        "format-alt": "\uf2db {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7}{icon8}{icon9}{icon10}{icon11}",
+        "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "\uefc5 {percentage}%",
+        "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} GiB"
+    },
+
+    "disk": {
+        "paths": ["/"],
+        "interval": 60,
+        "states": { "warning": 80, "critical": 90 },
+        "format": "\uf0a0 {percentage_used}%",
+        "tooltip-format": "{path}: {used} used of {total}, {free} free"
+    },
+
+    "temperature": {
+        // CPU package sensor, addressed by device so it survives hwmon renumbering
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "interval": 5,
+        "warning-threshold": 80,
+        "critical-threshold": 90,
+        "format": "\uf2c9 {temperatureC}°C",
+        "tooltip-format": "CPU package: {temperatureC}°C"
+    },
+
+    "custom/gpu": {
+        "exec": "~/.config/waybar/gpu-usage.py",
+        "return-type": "json",
+        "restart-interval": 10
+    },
+
+    "custom/notifications": {
+        "exec": "~/.config/hypr/scripts/hypr-notifyd.py status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8, // the daemon sends this when the history changes
+        "on-click": "~/.config/hypr/scripts/hypr-notifyd.py menu",
+        "on-click-right": "~/.config/hypr/scripts/hypr-notifyd.py clear-all"
+    },
+
+    // microphone (default audio input)
+    "pulseaudio#mic": {
+        "format": "{format_source}",
+        "format-source": "\uf130 {volume}%",
+        "format-source-muted": "\uf131 muted",
+        "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+        "on-click-right": "~/.config/waybar/audio-menu.py source"
+    },
+
+    "custom/power": {
+        "format": "\uf011",
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/waybar/power-menu.py"
+    },
+
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "US",
+        "format-sr": "СР",
+        "format-sr-latin": "SR",
+        "on-click": "hyprctl switchxkblayout all next"
+    },
+
+    "bluetooth": {
+        "format": "\uf293 {status}",
+        "format-disabled": "\uf293 off",
+        "format-off": "\uf293 off",
+        "format-on": "\uf293",
+        "format-connected": "\uf293 {device_alias}",
+        "format-no-controller": "\uf293 n/a",
+        "tooltip-format": "{num_connections} connected",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click-right": "~/.config/waybar/bluetooth-menu.py"
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb  {essid} {signalStrength}%",
+        "format-ethernet": "\uf0e8 {ifname}",
+        "format-linked": "\uf127 no IP",
+        "format-disconnected": "\uf127 offline",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nvia {gwaddr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click-right": "~/.config/waybar/network-menu.py"
+    },
+
+    "wireplumber": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf026 muted",
+        "format-icons": ["\uf026", "\uf027", "\uf028"],
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "~/.config/waybar/audio-menu.py sink"
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {icon} {capacity}%",
+        "format-plugged": "\uf1e6 {icon} {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{timeTo}"
+    },
+
+    "clock": {
+        "format": "{:%a %d.%m.%Y  %H:%M}",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "sort-by-number": true
+    }
+}

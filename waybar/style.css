@@ -1,0 +1,171 @@
+/* Colours match the Hyprland theme */
+* {
+    font-family: "Iosevka Nerd Font", "Iosevka", monospace;
+    font-size: 14px;
+    min-height: 0;
+}
+
+/* bar spans the whole screen width */
+window#waybar {
+    background: rgba(10, 14, 36, 0.92);
+    border-bottom: 1px solid rgba(43, 58, 107, 0.67);
+}
+
+#workspaces {
+    padding: 2px;
+}
+
+#workspaces button {
+    color: #d8e6ff;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0 9px;
+    margin: 0 1px;
+}
+
+#workspaces button:hover {
+    background: #2b3a6b;
+}
+
+/* shown on another monitor */
+#workspaces button.visible {
+    background: #2b3a6b;
+}
+
+/* focused workspace: same gradient as the active window border */
+#workspaces button.active {
+    color: #0a0e24;
+    background: linear-gradient(45deg, #8a63f0, #2ad4f5);
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: #0a0e24;
+    background: #ff6633;
+}
+
+#clock {
+    color: #d8e6ff;
+    padding: 0 10px;
+}
+
+#battery {
+    color: #2ad4f5;
+    padding: 0 10px;
+}
+
+#battery.warning:not(.charging) {
+    color: #ffc857;
+}
+
+#battery.critical:not(.charging) {
+    color: #ff6633;
+}
+
+#wireplumber {
+    color: #8a63f0;
+    padding: 0 10px;
+}
+
+#wireplumber.muted {
+    color: #6b7699;
+}
+
+#network {
+    color: #d8e6ff;
+    padding: 0 10px;
+}
+
+#network.disconnected,
+#network.linked {
+    color: #ff6633;
+}
+
+#bluetooth {
+    color: #2ad4f5;
+    padding: 0 10px;
+}
+
+#bluetooth.off,
+#bluetooth.disabled,
+#bluetooth.no-controller {
+    color: #6b7699;
+}
+
+#custom-window {
+    color: #d8e6ff;
+}
+
+#language {
+    color: #d8e6ff;
+    padding: 0 10px;
+}
+
+#cpu {
+    color: #2ad4f5;
+    padding: 0 10px;
+}
+
+#memory {
+    color: #8a63f0;
+    padding: 0 10px;
+}
+
+#disk {
+    color: #d8e6ff;
+    padding: 0 10px;
+}
+
+#disk.warning {
+    color: #ffc857;
+}
+
+#disk.critical {
+    color: #ff6633;
+}
+
+#temperature {
+    color: #2ad4f5;
+    padding: 0 10px;
+}
+
+#temperature.warning {
+    color: #ffc857;
+}
+
+#temperature.critical {
+    color: #ff6633;
+}
+
+#custom-gpu {
+    color: #8a63f0;
+    padding: 0 10px;
+}
+
+#custom-power {
+    color: #ff6633;
+    padding: 0 12px 0 10px;
+}
+
+#custom-power:hover {
+    background: #2b3a6b;
+}
+
+#custom-notifications {
+    color: #6b7699;
+    padding: 0 10px;
+}
+
+#custom-notifications.unread {
+    color: #2ad4f5;
+}
+
+#pulseaudio.mic {
+    color: #8a63f0;
+    padding: 0 10px;
+}
+
+#pulseaudio.mic.source-muted {
+    color: #6b7699;
+}
