@@ -176,3 +176,23 @@ window#waybar {
     /* keeps the items beside it from jumping as the numbers change */
     min-width: 126px;
 }
+
+#tray {
+    padding: 0 6px;
+}
+
+#tray > .needs-attention {
+    background: #ff6633;
+    border-radius: 4px;
+}
+
+#tray menu {
+    color: #d8e6ff;
+    background: #111838;
+    border: 1px solid #8a63f0;
+}
+
+#tray menu menuitem:hover {
+    color: #0a0e24;
+    background: #2ad4f5;
+}

@@ -1,4 +1,4 @@
-// Waybar: workspaces on the left, cpu, gpu, temperature, memory, disk, language, bluetooth, network, volume, battery, clock and power menu on the right
+// Waybar: workspaces on the left, cpu, gpu, temperature, memory, disk, language, bluetooth, network, volume, battery, clock, tray and power menu on the right
 {
     "layer": "top",
     "position": "top",
@@ -24,7 +24,7 @@
     // the title in the middle of it. (Custom modules cannot stretch themselves.)
     "hyprland/window#left": { "format": "", "expand": true, "icon": false },
     "hyprland/window#right": { "format": "", "expand": true, "icon": false },
-    "modules-right": ["cpu", "custom/gpu", "temperature", "memory", "disk", "hyprland/language", "bluetooth", "network#speed", "network", "wireplumber", "pulseaudio#mic", "battery", "clock", "custom/notifications", "custom/power"],
+    "modules-right": ["cpu", "custom/gpu", "temperature", "memory", "disk", "hyprland/language", "bluetooth", "network#speed", "network", "wireplumber", "pulseaudio#mic", "battery", "clock", "tray", "custom/notifications", "custom/power"],
 
     "cpu": {
         "interval": 2,
@@ -143,6 +143,12 @@
         "format-plugged": "\uf1e6 {icon} {capacity}%",
         "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
         "tooltip-format": "{timeTo}"
+    },
+
+    // status icons of running applications (StatusNotifierItem)
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6
     },
 
     "clock": {
