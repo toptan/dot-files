@@ -8,7 +8,6 @@ My daily driver configuration: openSUSE Tumbleweed with Hyprland.
 | `waybar/`   | Bar, style and menu scripts (audio, network, Bluetooth, power) |
 | `alacritty/`| Terminal |
 | `tmux/`     | tmux, coloured to match Midnight Commander |
-| `mc/`       | Midnight Commander |
 | `setup/`    | System setup notes and scripts (login screen, lock screen, keyboard, Flatpak links) |
 
 ## Setting up a new machine
@@ -30,4 +29,6 @@ The full package list and commands are in [`setup/README.txt`](setup/README.txt)
 - After editing Hyprland config: `hyprctl reload && hyprctl configerrors`
 - The scripts in `setup/` accept `undo`. Read the README next to each one first.
 - Keep a text console (Ctrl+Alt+F3) in mind when changing the login or lock screen.
+- Midnight Commander settings are not tracked; pick the skin `modarin256-defbg`
+  (the tmux colours are based on it).
 - `~/.local/bin` must be in Hyprland's `PATH` for the source-built tools.

@@ -126,12 +126,12 @@ fc-cache -f
 4. Link the configuration on a new machine
 ------------------------------------------
 The configs are kept in this repo; ~/.config holds symlinks to them:
-alacritty, hypr, mc, tmux, waybar. Put the repo at
+alacritty, hypr, tmux, waybar. Put the repo at
 ~/Documents/Linux/dot-files, then run:
 
 repo="$HOME/Documents/Linux/dot-files"
 mkdir -p "$HOME/.config"
-for d in alacritty hypr mc tmux waybar; do
+for d in alacritty hypr tmux waybar; do
     target="$HOME/.config/$d"
     # keep an existing real directory as a backup instead of linking inside it
     if [ -e "$target" ] && [ ! -L "$target" ]; then
@@ -145,7 +145,8 @@ Check:  ls -l ~/.config | grep dot-files
 Do this before the first Hyprland or waybar start, or log out and in afterwards.
 Undo: rm ~/.config/NAME (removes only the link) and move the backup back.
 
-Not in the repo: ~/.config/mimeapps.list (recreate it with the commands in
+Not in the repo: the Midnight Commander settings (choose the skin
+modarin256-defbg in mc), ~/.config/mimeapps.list (recreate it with the commands in
 flatpak-links), the fonts and the source builds (section 3).
 
 Machine-specific values to check: monitor names eDP-1 and DP-3 (monitors.lua,
