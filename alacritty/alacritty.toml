@@ -1,3 +1,40 @@
 [font]
 size = 12
 normal = { family = "Iosevka Nerd Font", style = "Regular" }
+
+# Colours matching the Hyprland theme
+[colors.primary]
+background = "#0a0e24"
+foreground = "#d8e6ff"
+
+[colors.cursor]
+text = "#0a0e24"
+cursor = "#2ad4f5"
+
+[colors.vi_mode_cursor]
+text = "#0a0e24"
+cursor = "#8a63f0"
+
+[colors.selection]
+text = "#ffffff"
+background = "#2b3a6b"
+
+[colors.normal]
+black = "#111838"
+red = "#ff6633"
+green = "#4fe0a8"
+yellow = "#ffc857"
+blue = "#5e9bf2"
+magenta = "#8a63f0"
+cyan = "#2ad4f5"
+white = "#c3d1f0"
+
+[colors.bright]
+black = "#6b7699"
+red = "#ff8a63"
+green = "#7ff0c4"
+yellow = "#ffdb8a"
+blue = "#8bb8ff"
+magenta = "#ab8cff"
+cyan = "#7ce8ff"
+white = "#ffffff"
