@@ -19,6 +19,7 @@ hl.config({
         touchpad = {
             natural_scroll = true,
             scroll_factor  = 0.67, -- one third slower than the default 1.0
+            tap_to_click   = false, -- only a physical press clicks, not a touch
         },
     },
 })
