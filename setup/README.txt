@@ -176,9 +176,9 @@ hyprpaper.conf) and the CPU temperature sensor path (waybar config.jsonc).
   "New Session" is left unchanged.
 - From a shell prompt use: tmux new-window -c "$PWD"
 - Reload: tmux source-file ~/.config/tmux/tmux.conf
-- Colours follow mc's modarin256-defbg skin
-  (/usr/share/mc/skins/modarin256-defbg.ini): status bar colour236 (mc button
-  bar), active window label colour214 on colour238 (F-key numbers).
+- Colours follow the Hyprland theme (as waybar and Alacritty): status bar
+  #111838, active window label #0a0e24 on cyan #2ad4f5, active pane border
+  violet #8a63f0.
 - Test config changes on a separate server, so the running one is not touched:
       tmux -L test -f ~/.config/tmux/tmux.conf new-session -d
       tmux -L test list-keys
