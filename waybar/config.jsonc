@@ -119,7 +119,7 @@
     },
 
     "network": {
-        "format-wifi": "\uf1eb  {essid} {signalStrength}%",
+        "format-wifi": "\uf1eb {essid} {signalStrength}%",
         "format-ethernet": "\uf0e8 {ifname}",
         "format-linked": "\uf127 no IP",
         "format-disconnected": "\uf127 offline",
@@ -146,7 +146,7 @@
     },
 
     "clock": {
-        "format": "{:%a %d.%m.%Y  %H:%M}",
+        "format": "{:%a %d.%m.%Y %H:%M}",
         "tooltip": false
     },
 

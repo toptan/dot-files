@@ -20,7 +20,7 @@ window#waybar {
     background: transparent;
     border: none;
     border-radius: 4px;
-    padding: 0 9px;
+    padding: 0 7px;
     margin: 0 1px;
 }
 
@@ -47,12 +47,12 @@ window#waybar {
 
 #clock {
     color: #d8e6ff;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #battery {
     color: #2ad4f5;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #battery.warning:not(.charging) {
@@ -65,7 +65,7 @@ window#waybar {
 
 #wireplumber {
     color: #8a63f0;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #wireplumber.muted {
@@ -74,7 +74,7 @@ window#waybar {
 
 #network {
     color: #d8e6ff;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #network.disconnected,
@@ -84,7 +84,7 @@ window#waybar {
 
 #bluetooth {
     color: #2ad4f5;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #bluetooth.off,
@@ -99,22 +99,22 @@ window#waybar {
 
 #language {
     color: #d8e6ff;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #cpu {
     color: #2ad4f5;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #memory {
     color: #8a63f0;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #disk {
     color: #d8e6ff;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #disk.warning {
@@ -127,7 +127,7 @@ window#waybar {
 
 #temperature {
     color: #2ad4f5;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #temperature.warning {
@@ -140,12 +140,12 @@ window#waybar {
 
 #custom-gpu {
     color: #8a63f0;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #custom-power {
     color: #ff6633;
-    padding: 0 12px 0 10px;
+    padding: 0 9px 0 6px;
 }
 
 #custom-power:hover {
@@ -154,7 +154,7 @@ window#waybar {
 
 #custom-notifications {
     color: #6b7699;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #custom-notifications.unread {
@@ -163,7 +163,7 @@ window#waybar {
 
 #pulseaudio.mic {
     color: #8a63f0;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 #pulseaudio.mic.source-muted {
@@ -172,7 +172,7 @@ window#waybar {
 
 #network.speed {
     color: #2ad4f5;
-    padding: 0 10px;
+    padding: 0 6px;
     /* keeps the items beside it from jumping as the numbers change */
-    min-width: 150px;
+    min-width: 126px;
 }
