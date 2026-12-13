@@ -14,7 +14,7 @@ hl.monitor({
     output   = "eDP-1",
     mode     = "preferred",
     position = "2560x0", -- right of the external monitor (3840 / 1.5 = 2560 logical px)
-    scale    = "1.25",
+    scale    = "auto",
 })
 
 -- External monitor: main, on the left at the origin
