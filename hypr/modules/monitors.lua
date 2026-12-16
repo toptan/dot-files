@@ -13,21 +13,27 @@ hl.monitor({
 hl.monitor({
     output   = "eDP-1",
     mode     = "preferred",
-    position = "2560x0", -- right of the external monitor (3840 / 1.5 = 2560 logical px)
+    position = "auto-right", -- right of the external monitor, whatever its width
     scale    = "auto",
 })
 
 -- External monitors: main, on the left at the origin. Only one of them is ever
--- connected. Both end up 2560 logical px wide, so eDP-1's position fits either.
+-- connected.
 local externals = {
     ["DP-3"]     = "1.5", -- 4K
     ["HDMI-A-1"] = "1",   -- native 2560x1440
+    ["DP-1"]     = "1",   -- ultrawide 3440x1440
+}
+
+-- the others run at their preferred mode
+local modes = {
+    ["DP-1"] = "3440x1440@74.98", -- preferred is 60 Hz
 }
 
 for output, scale in pairs(externals) do
     hl.monitor({
         output   = output,
-        mode     = "preferred",
+        mode     = modes[output] or "preferred",
         position = "0x0",
         scale    = scale,
     })
@@ -44,7 +50,13 @@ local function workspace_1_on(output)
     })
 end
 
-workspace_1_on(hl.get_monitor("HDMI-A-1") and "HDMI-A-1" or "DP-3")
+local connected = "DP-3"
+for output in pairs(externals) do
+    if hl.get_monitor(output) then
+        connected = output
+    end
+end
+workspace_1_on(connected)
 
 -- at login and when a monitor is plugged in
 hl.on("monitor.added", function(monitor)

@@ -149,8 +149,8 @@ Not in the repo: the Midnight Commander settings (choose the skin
 modarin256-defbg in mc), ~/.config/mimeapps.list (recreate it with the commands in
 flatpak-links), the fonts and the source builds (section 3).
 
-Machine-specific values to check: monitor names eDP-1, DP-3 and HDMI-A-1
-(monitors.lua, hyprpaper.conf) and the CPU temperature sensor path (waybar config.jsonc).
+Machine-specific values to check: monitor names eDP-1, DP-1, DP-3 and
+HDMI-A-1 (monitors.lua, hyprpaper.conf) and the CPU temperature sensor path (waybar config.jsonc).
 
 
 5. Other tips
